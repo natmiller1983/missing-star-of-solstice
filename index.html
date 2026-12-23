@@ -1,0 +1,646 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Production-pack cinematic imagery */
+.hero{background-image:linear-gradient(90deg,rgba(3,10,9,.74),rgba(3,10,9,.12)),url('scene_reference_images/01_scene_arrival.png');background-size:cover;background-position:center 44%}
+.hero.mini{background-position:center 48%}
+.hero .ttl{background:linear-gradient(90deg,rgba(4,10,22,.88) 0,rgba(4,10,22,.62) 48%,rgba(4,10,22,0) 100%)}
+.film-launch{margin:18px 0 24px;background:#06120f;border:1px solid var(--accent);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.38)}
+.film-launch .film-head{padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,#132c25,#07130f)}
+.film-launch video{display:block;width:100%;max-height:min(68vh,620px);background:#020504;object-fit:contain}
+.film-launch .film-foot{padding:12px 18px;color:#c5d2c9;font-size:.92rem}
+.scene-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.scene-strip figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:#08130f;aspect-ratio:16/10}
+.scene-strip img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.scene-strip figcaption{position:absolute;inset:auto 0 0;padding:22px 9px 8px;color:#fff;font:700 13px var(--f-head);letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.86))}
+@media(max-width:620px){.scene-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.film-launch .film-head{align-items:flex-start}}
+</style></head><body>
+<title>The Missing Star of Solstice</title>
+<meta name="claude:search" content="A collaborative detective mystery game for three teams. One shared TV board has a floor plan, suspect cards, evidence photos, a keypad vault, a cipher decoder, a timeline and a final accusation form. Each player also gets a private clue dossier on their phone. Dark pine-green case-file look, like a murder mystery dinner party or escape room.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap">
+<style>
+/* Layout concept: a pine-felt evidence table. Paper slips and polaroids are pinned on it, brass marks what you can act on, red marks lies and alarms. */
+:root{
+  --bg:#0b1e1a; --panel:#122b25; --panel-2:#183830; --fg:#e8efe9; --muted:#9db3a9; --line:#2b4b41;
+  --accent:#d4a948; --accent-text:#d4a948; --accent-ink:#241a04; --alert:#e2574c; --ok:#58b985;
+  --paper:#e8ece3; --paper-ink:#18241f; --paper-muted:#566860; --room:#153229; --tape:rgba(212,169,72,.55);
+  --f-head:'Barlow Condensed','Arial Narrow',sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif; --f-type:'Special Elite','Courier New',monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#e2eae4; --panel:#f3f6f1; --panel-2:#e6eee8; --fg:#14231d; --muted:#4f645a; --line:#b7c9be;
+  --accent:#c99a2e; --accent-text:#7a5608; --accent-ink:#1d1503; --alert:#b3261e; --ok:#1d7a49;
+  --paper:#fbfcf8; --room:#dbe8df; --tape:rgba(201,154,46,.6); color-scheme:light; } }
+:root[data-theme="light"]{
+  --bg:#e2eae4; --panel:#f3f6f1; --panel-2:#e6eee8; --fg:#14231d; --muted:#4f645a; --line:#b7c9be;
+  --accent:#c99a2e; --accent-text:#7a5608; --accent-ink:#1d1503; --alert:#b3261e; --ok:#1d7a49;
+  --paper:#fbfcf8; --room:#dbe8df; --tape:rgba(201,154,46,.6); color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:18px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,4rem)} h2{font-size:clamp(1.5rem,3.2vw,2.2rem)} h3{font-size:1.25rem}
+p{margin:0 0 .8em} .muted{color:var(--muted)} .lead{font-size:1.1rem;max-width:62ch}
+.eyebrow{font:600 12px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text)}
+.btn{font:600 15px var(--f-body);padding:.7em 1.1em;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{border-color:var(--alert);color:var(--alert)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.room:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.panel>h2,.panel>h3{margin-bottom:12px}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:3px;padding:16px 18px;box-shadow:0 10px 22px rgba(0,0,0,.3);position:relative;min-width:0}
+.paper::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:var(--tape);transform:rotate(-2deg)}
+.type{font-family:var(--f-type)}
+.tag{font:600 11.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-muted);margin-bottom:6px}
+.stamp{font-family:var(--f-head);font-weight:700;border:3px solid var(--alert);color:var(--alert);padding:.05em .5em;transform:rotate(-5deg);display:inline-block;letter-spacing:.14em;text-transform:uppercase}
+.chip{font:600 13px var(--f-body);border:1px solid var(--line);border-radius:99px;padding:.3em .8em;background:var(--panel-2);white-space:nowrap}
+.chip.ok{border-color:var(--ok);color:var(--ok)} .chip.warn{border-color:var(--accent);color:var(--accent-text)}
+input[type=text],input[type=time],select,textarea{font:16px var(--f-body);background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.6em .7em;width:100%;min-height:44px}
+textarea{min-height:90px;font-family:var(--f-type);letter-spacing:.06em;text-transform:uppercase}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+
+/* top bar */
+.top{position:relative;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--panel-2),var(--panel));overflow:hidden;margin-bottom:16px}
+.top canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
+.topin{position:relative;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+.topin h1{font-size:clamp(1.7rem,4vw,2.8rem)}
+.clock{font:700 2.4rem var(--f-head);letter-spacing:.06em;font-variant-numeric:tabular-nums;min-width:5.5ch;text-align:center}
+.clock.low{color:var(--alert)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tab{font:700 1.05rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.55em 1em;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* polaroids & suspects */
+.polaroids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px}
+.polaroid{background:#f4f4ee;color:#1f2623;padding:10px 10px 14px;transform:rotate(var(--r,0deg));box-shadow:0 12px 24px rgba(0,0,0,.35);margin:0;position:relative}
+.polaroid svg{display:block;width:100%;height:auto}
+.polaroid figcaption{font-family:var(--f-type);font-size:14px;margin-top:9px;line-height:1.35}
+.polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;background:var(--tape);transform:rotate(3deg)}
+.suspects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:20px}
+.suspect{display:flex;flex-direction:column;gap:8px}
+.suspect .av{background:#c9d3c8;border-radius:3px;aspect-ratio:6/7;overflow:hidden}
+.suspect .av svg{width:100%;height:100%;display:block}
+.suspect h3{color:var(--paper-ink)} .suspect .role{font:600 12px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted)}
+.suspect .alibi{font-family:var(--f-type);font-size:14.5px;line-height:1.4}
+.suspect .look{font-size:13px;color:var(--paper-muted)}
+.mark{font:700 .95rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;padding:.5em;border-radius:4px;border:2px dashed var(--paper-muted);background:transparent;color:var(--paper-muted);cursor:pointer;min-height:40px}
+.mark[data-s=sus]{border:2px solid var(--alert);color:var(--alert)} .mark[data-s=clear]{border:2px solid #2d7a4f;color:#2d7a4f}
+.suspect .mark{margin-top:auto}
+.mark:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* map */
+.map svg{width:100%;height:auto;display:block}
+.room{cursor:pointer} .room rect.fl{fill:var(--room);stroke:var(--line);stroke-width:2;transition:stroke .15s}
+.room:hover rect.fl,.room[aria-pressed=true] rect.fl{stroke:var(--accent);stroke-width:4}
+.lbl{font:700 14px var(--f-head);letter-spacing:.12em;fill:var(--fg);pointer-events:none}
+.sm{font:600 10px var(--f-body);fill:var(--muted);pointer-events:none}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.log{display:grid;gap:10px;margin-top:14px}
+.log .paper{padding:12px 14px;font-family:var(--f-type);font-size:14.5px}
+
+/* vault */
+.vault{display:grid;gap:14px;justify-items:center}
+.screen{font:700 2.6rem var(--f-head);letter-spacing:.5em;padding:.15em .3em .15em .8em;background:#05100d;color:#7dffb3;border:2px solid var(--line);border-radius:6px;min-width:5.6ch;text-align:center;font-variant-numeric:tabular-nums}
+.screen.bad{color:var(--alert);animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,68px);gap:8px}
+.key{height:58px;font:700 1.5rem var(--f-head);border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--fg);cursor:pointer}
+.key:hover{border-color:var(--accent)} .key:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.out{font-family:var(--f-type);font-size:1.25rem;letter-spacing:.08em;word-break:break-word;min-height:3.2em}
+.out.hit{color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+
+/* timeline */
+.tl{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:7ch 1fr auto;gap:12px;align-items:center;padding:10px 14px;background:var(--panel-2);border-radius:6px;border-left:4px solid var(--line)}
+.tl li.mine{border-left-color:var(--accent)} .tl .t{font:700 1.2rem var(--f-head);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.tl .x{min-width:0;overflow-wrap:anywhere}
+.addtl{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:end}
+@media(max-width:620px){.addtl{grid-template-columns:1fr}.tl li{grid-template-columns:6.2ch 1fr auto;gap:8px}}
+
+/* accuse */
+.form{display:grid;gap:14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0;background:var(--panel-2);padding:.5em .8em;border-radius:6px;border:1px solid var(--line);min-height:44px}
+.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.res{display:grid;gap:8px;margin:12px 0 18px;padding:0;list-style:none}
+.res li{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;background:var(--panel-2);border-radius:6px;border-left:4px solid var(--line)}
+.res li.good{border-left-color:var(--ok)} .res li.bad{border-left-color:var(--alert)}
+.res b{min-width:2.2ch}
+.story{display:grid;gap:8px}
+.story .paper p{margin:0 0 .5em}
+
+/* dossier */
+.dos{max-width:640px;margin:0 auto}
+.seat{display:flex;gap:14px;align-items:center;margin:6px 0 16px}
+.seatn{font:700 3.4rem var(--f-head);line-height:1;color:var(--accent-text)}
+.slips{display:grid;gap:22px;margin:22px 0}
+.slip.unv{border:2px dashed var(--paper-muted)} .slip .type{font-size:16.5px;line-height:1.5}
+.badge{font:700 11px var(--f-body);letter-spacing:.12em;color:var(--alert);border:1.5px solid var(--alert);border-radius:3px;padding:.1em .5em;margin-left:8px;vertical-align:middle}
+.locked{border:2px dashed var(--line);border-radius:8px;padding:18px;display:grid;gap:10px}
+.cover{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-content:center;text-align:center;gap:16px;padding:24px}
+.seatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seatgrid .btn{font:700 2rem var(--f-head);min-height:72px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.linkrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.linkrow code{font-size:12.5px;overflow-wrap:anywhere;color:var(--muted);min-width:0}
+/* ---- visual layer ---- */
+:root{--glow:rgba(212,169,72,.14)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glow:rgba(255,255,255,.85)}}
+:root[data-theme="light"]{--glow:rgba(255,255,255,.85)}
+body{background:radial-gradient(1100px 520px at 50% -120px,var(--glow),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg)}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel) 140px)}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(250px,34vw,400px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#07101f;margin-bottom:18px;isolation:isolate;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero.mini{min-height:96px;margin-bottom:6px}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.85}
+.hero .ttl{position:relative;z-index:2;width:100%;padding:clamp(18px,3.4vw,44px) 42% clamp(18px,3.4vw,44px) clamp(18px,3.4vw,44px);display:grid;gap:10px;align-self:stretch;align-content:center;background:linear-gradient(90deg,rgba(4,10,22,.92) 0,rgba(4,10,22,.75) 40%,rgba(4,10,22,0) 78%)}
+.hero .ttl h1{color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.7);font-size:clamp(2rem,5.6vw,4.4rem)}
+.hero .ttl .eyebrow{color:#f0c866}
+.hero .sub{color:#cfdcf0;font-size:1.05rem;max-width:34ch;margin:0}
+@media(max-width:700px){.hero .ttl{padding-right:clamp(18px,3.4vw,44px);background:linear-gradient(180deg,rgba(4,10,22,.88),rgba(4,10,22,.4))}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ping{animation:ping 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.flick{animation:flick 5s steps(1) infinite}
+@keyframes flick{0%,40%,70%,100%{fill:#f7c964}42%,48%{fill:#1b2130}72%,76%{fill:#1b2130}}
+.smoke{animation:smoke 6s linear infinite}
+@keyframes smoke{from{transform:translate(0,0);opacity:.5}to{transform:translate(-26px,-70px);opacity:0}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.clock{background:#05100d;color:#7dffb3;border-radius:6px;padding:.02em .35em;text-shadow:0 0 12px rgba(125,255,179,.6);border:1px solid #1d3d33}
+.clock.low{color:#ff6b5e;text-shadow:0 0 12px rgba(255,107,94,.6)}
+.tab[aria-selected=true]{box-shadow:0 0 0 3px rgba(212,169,72,.25)}
+@keyframes rise{from{transform:translateY(16px) rotate(var(--r,0deg))}}
+.suspect{transform:rotate(var(--r,0deg));transition:transform .2s;animation:rise .55s ease-out backwards}
+.suspect:nth-child(odd){--r:-.7deg}.suspect:nth-child(even){--r:.6deg}
+.suspect:nth-child(2){animation-delay:.07s}.suspect:nth-child(3){animation-delay:.14s}.suspect:nth-child(4){animation-delay:.21s}.suspect:nth-child(5){animation-delay:.28s}
+.suspect:hover{--r:0deg}
+.polaroid{animation:rise .6s ease-out backwards;transition:transform .2s}
+.polaroid:nth-child(2){animation-delay:.1s}.polaroid:nth-child(3){animation-delay:.2s}
+.polaroid:hover{transform:rotate(0) scale(1.03);z-index:2}
+.slips .slip{animation:rise .5s ease-out backwards}
+.slips .slip:nth-child(odd){transform:rotate(-.5deg)}.slips .slip:nth-child(even){transform:rotate(.6deg)}
+.slips .slip:nth-child(2){animation-delay:.08s}.slips .slip:nth-child(3){animation-delay:.16s}.slips .slip:nth-child(4){animation-delay:.24s}
+.suspect::before,.slips .slip:nth-child(3n)::before{width:16px;height:16px;border-radius:50%;margin-left:-8px;top:-8px;background:radial-gradient(circle at 35% 30%,#ff9a90,#c0261c 58%,#7a0f0a);transform:none;box-shadow:0 3px 5px rgba(0,0,0,.45)}
+.suspect .av{position:relative;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 2px,transparent 2px 36px),linear-gradient(#dbe3d8,#a9b8ab)}
+.av .plate{position:absolute;left:6px;bottom:6px;background:#0d1210;color:#f3f6f1;font:600 10.5px var(--f-body);letter-spacing:.1em;padding:3px 7px;border-radius:2px}
+.av .ovl{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-12deg);font:700 2rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;border:4px solid;padding:.02em .3em;background:rgba(255,255,255,.62);animation:slam .35s ease-in}
+.ovl.sus{color:#b3261e}.ovl.clear{color:#1d7a49}
+@keyframes slam{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.4)}}
+.stamp{animation:stampin .45s ease-in}
+@keyframes stampin{from{transform:rotate(-14deg) scale(2.2)}}
+.room .sm{fill:#f3f6f1;stroke:rgba(0,0,0,.65);stroke-width:2.6px;paint-order:stroke}
+.vault{background:linear-gradient(150deg,#46535a,#242c30);border:1px solid #66767d;border-radius:16px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px rgba(0,0,0,.4)}
+.key{background:linear-gradient(#56646b,#334047);color:#eef3f5;border-color:#1b2326;box-shadow:0 3px 0 #11171a}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 #11171a}
+.screen{text-shadow:0 0 14px rgba(125,255,179,.7)}
+.screen.bad{text-shadow:0 0 14px rgba(255,107,94,.7)}
+.screen.ok{animation:pop .5s}
+@keyframes pop{from{transform:scale(.8)}}
+.receipt{background:#fffdf3;border-top:5px double #cfc9b0}
+.wheelsvg{display:block;width:min(100%,300px);margin:0 auto 10px}
+.w-out{fill:var(--panel-2);stroke:var(--accent);stroke-width:3}
+.w-o text{font:700 13px var(--f-head);fill:var(--fg)}
+.w-in{fill:var(--accent)}
+.w-i text{font:700 13px var(--f-head);fill:var(--accent-ink)}
+.w-c{fill:var(--panel)}
+#wring{transition:transform .35s}
+.strip{position:relative;height:74px;margin:10px 0 24px;border-radius:10px;background:linear-gradient(90deg,#27497a,#33619b);overflow:hidden;border:1px solid var(--line)}
+.strip .dark{position:absolute;top:0;bottom:0;background:#04070e;display:grid;place-items:center;color:#8fa3c4;font:700 .8rem var(--f-head);letter-spacing:.2em}
+.strip .dot{position:absolute;top:44%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #f7c964;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(247,201,100,.8)}
+.strip .dot.mine{border-color:var(--accent);background:var(--accent)}
+.strip .tk{position:absolute;bottom:6px;font:600 11px var(--f-body);color:#d7e6fb;transform:translateX(-50%)}
+.flash{position:fixed;inset:0;z-index:24;pointer-events:none;background:var(--alert);animation:flash .9s ease-out forwards}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+#blackout{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(circle 190px at var(--mx,50vw) var(--my,40vh),rgba(0,0,0,0) 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.96) 100%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var app=document.getElementById('app');
+
+/* ---------- case data ---------- */
+var R2CODE='FROSTBITE';
+var SUSPECTS=[
+ {id:'arthur',name:'Arthur Vance',role:'Host & collector',alibi:'“I was in the Kitchen pouring hot cider the whole blackout.”',look:'Forest-green velvet jacket. Bow tie.'},
+ {id:'maya',name:'Maya Ruiz',role:'Pastry chef',alibi:'“I never left the Kitchen. I was frosting gingerbread cookies.”',look:'Flour-dusted apron with a chocolate smear.'},
+ {id:'julian',name:'Julian Park',role:'Electrician',alibi:'“I was in the Fuse Closet, trying to fix the blown breaker.”',look:'Yellow hard hat. Size 12 work boots.'},
+ {id:'chloe',name:'Chloe Bennett',role:'Event planner',alibi:'“I stood at the Patio door watching the snow. I never saw anyone go outside.”',look:'Red dress. White evening gloves.'},
+ {id:'victor',name:'Victor Hale',role:'Museum curator',alibi:'“I guarded the display case until the lights died, then waited by the tree.”',look:'Navy blazer. Thin glasses. Clipboard.'}
+];
+var NAME={};SUSPECTS.forEach(function(s){NAME[s.id]=s.name});
+var DOSSIERS={
+1:{title:'Security Feed',r1:[
+ {tag:'Motion sensor · closet hallway',text:'Triggered at 7:59 PM and again at 8:09 PM. Nothing in between. Someone went into the Fuse Closet just before the blackout and came out a minute before the lights returned.'},
+ {tag:'Tag on the Star’s velvet box',text:'“Solstice Star. 18-karat gilt, five points. Museum loan, Lot 47.”'},
+ {tag:'Sticky note under the tree',text:'“Keypad code = last two digits of the year the manor was built, then the last two digits of the Star’s lot number.” No signature.'}],
+ r2:[
+ {tag:'Gate camera',text:'Nobody left the property between 7:30 and 8:15. Whatever was stolen is still on the grounds.'},
+ {tag:'Hallway camera · 8:09 PM',text:'A grainy frame of someone leaving the closet hallway. All you can make out is a sleeve: forest-green velvet.'}]},
+2:{title:'Kitchen Witness',r1:[
+ {tag:'Kitchen · 8:00 PM',text:'You were in the Kitchen with Maya when the lights went out. The cider kettle sat cold on the stove all evening. Nobody poured anything.'},
+ {tag:'7:45 PM',text:'Arthur wandered in and borrowed a butter knife “to cut zip ties on the tree.” Maya’s set has been one knife short ever since.'},
+ {tag:'What Arthur wore',text:'Arthur is in his forest-green velvet jacket tonight, the one he wears to every gala.'},
+ {tag:'Overheard',unv:1,text:'Maya muttered, “I’d be happy if that Star vanished. It took the spot of my dessert table.”'}],
+ r2:[
+ {tag:'Cookie table · 7:58 PM',text:'Chloe and Arthur both grabbed a chocolate-frosted cookie off Maya’s tray just before the blackout. Chloe wiped her fingers on her glove. Half the party ate those cookies.'}]},
+3:{title:'Patio Observer',r1:[
+ {tag:'Patio · 8:04 PM',text:'You stepped out for firewood. Nobody was standing at the patio door. Chloe told everyone she stood right there through the whole blackout.'},
+ {tag:'Snow · 8:07 PM',text:'The snow was smooth until 8:07. Then someone in dress shoes ran from the sliding door to the potted pine, shoved something into the pot, and ran back inside. Too dark to see a face.'},
+ {tag:'Brass plaque by the front door',text:'“Alderwood Manor. Built 1931. Renovated 1987.”'}],
+ r2:[
+ {tag:'Footprint detail',text:'The prints are size 9 and every step has a narrow, round heel mark. Flat soles would not leave that.'}]},
+4:{title:'Electrician’s Toolbox',r1:[
+ {tag:'Fuse Closet keys',text:'Only two keys exist. Julian has one on his belt. Arthur, the host, has the other.'},
+ {tag:'Shoe rack by the front door',text:'Julian: size 12 rubber boots, dry. Victor: size 9 leather loafers, dry, flat soles. Maya: size 6 kitchen clogs. Arthur: size 11 oxfords. Chloe: size 9 black heels.'},
+ {tag:'Main breaker',text:'The main lever is old and stiff. It takes a firm shove to throw it down.'}],
+ r2:[
+ {tag:'Closet shelf',text:'A butter knife was wedged under the lever to hold it down, then wiped clean. A thread of green velvet is snagged on the closet door hinge.'}]},
+5:{title:'Phone & Coat Check',r1:[
+ {tag:'Arthur’s phone · 8:04 PM',text:'One outgoing text, sent to a number ending 0142. The message reads: “XXXI XLVII”.'},
+ {tag:'Coat check · tag #4',text:'A cocktail napkin in the coat pocket has scrambled letters: “YMJ XYFW XQJJUX ZSIJW YMJ LNSLJWGWJFI WTTK”. On the back, in Arthur’s handwriting: “Shift like the Star.”'},
+ {tag:'Guest gossip',unv:1,text:'Several guests say Victor looked nervous and kept glancing at the display case all night.'}],
+ r2:[
+ {tag:'Arthur’s email',text:'Three overdue notices from the museum. He owes $50,000 in unpaid insurance fees on the Star. His policy only pays out if the Star is stolen.'},
+ {tag:'Chloe’s planner binder',text:'A payment schedule: Arthur promised her $10,000 “after the gala.” Her event business is behind on rent.'}]},
+6:{title:'Curator’s Notebook',r1:[
+ {tag:'Victor’s note',text:'“Only two people know the keypad code: me and Arthur. The keypad logs every attempt, right or wrong.”'},
+ {tag:'Phone directory',text:'Arthur 0110 · Maya 0177 · Julian 0165 · Chloe 0142 · Victor 0193'},
+ {tag:'Coat tags',text:'1 Arthur · 2 Maya · 3 Julian · 4 Chloe · 5 Victor'},
+ {tag:'Victor, whispering',unv:1,text:'“I wasn’t where I said I was during the blackout. Please don’t ask me where.”'}],
+ r2:[
+ {tag:'Victor’s confession',text:'He left the case at 7:58 because someone was banging inside the guest bathroom. He stood outside that door until 8:10. The old latch had jammed with Julian inside. Julian never reached the Fuse Closet.'}]}
+};
+var ROOMS={
+ hall:{n:'Great Hall',t:'The spruce tree, the locked glass case with its 4-digit keypad, a buffet with Maya’s gingerbread house, and a grand piano. Everyone gathered here at 7:50.'},
+ closet:{n:'Fuse closet',t:'A locked closet off a short hallway. A motion sensor watches the hallway. Only two keys exist.'},
+ kitchen:{n:'Kitchen',t:'Maya’s workspace. A swinging door leads to the Great Hall. The cider kettle is on the stove.'},
+ patio:{n:'Patio and snowy yard',t:'A sliding glass door opens from the Great Hall. A large potted pine stands near the door. Fresh snow covers everything.'},
+ bath:{n:'Guest bathroom',t:'A small bathroom off the south hallway with a very old door latch.'}
+};
+var TARGETS=[
+ {id:'pine',n:'Potted pine',r:'Under the needles you find a gold-foil chocolate star, still wrapped. Chocolate. Not the Star of Solstice.'},
+ {id:'ginger',n:'Gingerbread house',r:'Tucked under the candy roof, wrapped in a napkin, is the Star of Solstice. It is gold and has five points.',found:1},
+ {id:'piano',n:'Grand piano',r:'Sheet music for “Carol of the Bells” and a lot of dust. No Star.'},
+ {id:'kettle',n:'Cider kettle',r:'Cold cider with a skin on top. Nobody has touched it tonight. No Star.'},
+ {id:'closet',n:'Fuse closet shelf',r:'A butter knife sits on the shelf. Forensics will look at it at Minute 20. No Star.'},
+ {id:'curtain',n:'Behind the curtains',r:'A radiator and a dead moth. No Star.'}
+];
+var FIXED_TL=[['19:50','All guests gather in the Great Hall.'],['20:00','Power cuts out. Total darkness.'],['20:10','Power returns. The case is unlocked and empty.'],['20:15','Security arrives.']];
+var HINTS=['Two people worked together. Ask who needed help with the keypad code, and who did not.','The footprints lead to the pine. A napkin from Chloe’s coat points somewhere else. Both cannot be the real hiding place.','The Star has five points. Shift every napkin letter back by five. The decoder will do it for you.'];
+var SEATLINKS=['Security Feed','Kitchen Witness','Patio Observer','Electrician’s Toolbox','Phone & Coat Check','Curator’s Notebook'];
+var TEAM_DOSSIERS={1:{title:'Team 1 · Security & Witnesses',parts:[1,2]},2:{title:'Team 2 · Grounds & Forensics',parts:[3,4]},3:{title:'Team 3 · Communications & Records',parts:[5,6]}};
+function teamClues(n,round){return TEAM_DOSSIERS[n].parts.reduce(function(all,id){return all.concat(DOSSIERS[id][round].map(function(x){return Object.assign({source:SEATLINKS[id-1]},x)}))},[])}
+var QS=[
+ {k:'q1',t:'Who physically took the Star from the case?',o:['arthur','maya','julian','chloe','victor'],a:'chloe',names:1},
+ {k:'q2',t:'Who planned it and cut the power?',o:['arthur','maya','julian','chloe','victor'],a:'arthur',names:1},
+ {k:'q3',t:'How was the power cut?',o:[['blew','The old breaker blew on its own'],['knife','Lever shoved down by hand and held with a butter knife'],['rewire','Julian rewired the panel on purpose'],['storm','A storm knocked out the grid']],a:'knife'},
+ {k:'q4',t:'Where is the Star right now?',o:[['pine','In the potted pine on the patio'],['ginger','Under the gingerbread house roof'],['piano','Inside the grand piano'],['kettle','In the cider kettle'],['closet','On the Fuse Closet shelf']],a:'ginger'},
+ {k:'q5',t:'Why was it done?',o:[['revenge','Revenge on the museum'],['insurance','Cover a $50,000 debt with an insurance payout'],['collector','Sell it to a private collector'],['prank','A prank for the party']],a:'insurance'}
+];
+
+/* ---------- state ---------- */
+var S=Object.assign({tab:'brief',marks:{},notes:[],searched:[],hints:0,r2:false,vault:false,attempts:0,result:null,acc:{},room:'hall',confirm:'',cipher:'',shift:0},store.get('c1221-board',{}));
+var save=function(){store.set('c1221-board',S)};
+var T={left:45*60,running:false,last:0};
+var buf='',vaultMsg='',snowRAF=0,tickId=0,dark=false;
+
+/* ---------- svg art ---------- */
+function avatar(id){
+ var sk={arthur:'#e0b48e',maya:'#8d5a3b',julian:'#c98f68',chloe:'#f0c9a6',victor:'#a96f4a'}[id];
+ var body={
+  arthur:'<path d="M12 140C12 96 36 86 60 84C84 86 108 96 108 140Z" fill="#1f5c40"/><path d="M60 84L45 120L60 108L75 120Z" fill="#164530"/><path d="M52 84L60 104L68 84Z" fill="#f3f1e8"/><path d="M48 92l12 6-12 6zM72 92l-12 6 12 6z" fill="#c23b32"/>',
+  maya:'<path d="M14 140C14 98 36 88 60 86C84 88 106 98 106 140Z" fill="#f3f1e8"/><path d="M30 118q9-9 15 0 6 9-5 14-12 0-10-14z" fill="#4a2a1b"/>',
+  julian:'<path d="M14 140C14 98 36 88 60 86C84 88 106 98 106 140Z" fill="#2f5d8a"/><rect x="26" y="122" width="68" height="9" fill="#6b4423"/><rect x="82" y="108" width="5" height="22" fill="#cfd6da"/>',
+  chloe:'<path d="M14 140C16 98 38 88 60 86C82 88 104 98 106 140Z" fill="#c0392b"/><path d="M20 100L22 122M100 100L98 122" stroke="#c0392b" stroke-width="11" stroke-linecap="round"/><circle cx="22" cy="125" r="9" fill="#fff"/><circle cx="98" cy="125" r="9" fill="#fff"/>',
+  victor:'<path d="M14 140C14 98 36 88 60 86C84 88 106 98 106 140Z" fill="#1d2f52"/><path d="M60 86L48 112L60 104L72 112Z" fill="#12203a"/><rect x="74" y="104" width="26" height="34" rx="2" fill="#b98f55"/><rect x="82" y="101" width="10" height="6" fill="#777"/>'
+ }[id];
+ var top={
+  arthur:'<path d="M38 46C34 20 86 20 82 46C78 34 66 30 60 30C54 30 42 34 38 46Z" fill="#c4c8cc"/><path d="M50 60q10 5 20 0q-6-1-10 1q-4-2-10-1z" fill="#c4c8cc"/>',
+  maya:'<ellipse cx="60" cy="26" rx="25" ry="11" fill="#fff"/><rect x="37" y="26" width="46" height="14" fill="#fff"/><path d="M38 46q-3 16 4 22M82 46q3 16-4 22" stroke="#2b1a12" stroke-width="6" fill="none" stroke-linecap="round"/>',
+  julian:'<path d="M35 44C35 16 85 16 85 44Z" fill="#f2b705"/><rect x="29" y="42" width="62" height="6" rx="3" fill="#d79d00"/>',
+  chloe:'<circle cx="60" cy="19" r="9" fill="#2a1a1a"/><path d="M37 48C34 20 86 20 83 48C76 34 44 34 37 48Z" fill="#2a1a1a"/>',
+  victor:'<path d="M38 46C36 24 84 24 82 46C76 34 44 34 38 46Z" fill="#4a3022"/><circle cx="51" cy="51" r="7" fill="none" stroke="#222" stroke-width="2"/><circle cx="69" cy="51" r="7" fill="none" stroke="#222" stroke-width="2"/><path d="M58 51h4" stroke="#222" stroke-width="2"/>'
+ }[id];
+ return '<svg viewBox="0 0 120 140" role="img" aria-label="'+esc(NAME[id])+'">'+body+'<rect x="52" y="68" width="16" height="20" fill="'+sk+'"/><circle cx="60" cy="50" r="22" fill="'+sk+'"/>'+top+'<circle cx="52" cy="51" r="2" fill="#222"/><circle cx="68" cy="51" r="2" fill="#222"/><path d="M53 62q7 4 14 0" stroke="#5a2f22" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+}
+function sceneCase(){var d='';for(var r=0;r<4;r++)for(var c=0;c<3;c++)d+='<circle cx="'+(13+c*7)+'" cy="'+(69+r*8)+'" r="2.2" fill="#9aa8ad"/>';
+ return '<svg viewBox="0 0 240 170" role="img" aria-label="Glass display case, open and empty, with a smudge on the latch"><rect width="240" height="170" fill="#1a2630"/><rect y="132" width="240" height="38" fill="#2b1f1a"/><rect x="36" y="38" width="116" height="94" fill="#8fc3da" fill-opacity=".1" stroke="#8fc3da" stroke-width="2"/><rect x="42" y="108" width="104" height="22" fill="#6e1424"/><ellipse cx="94" cy="112" rx="28" ry="5" fill="#470b16"/><path d="M152 38L192 26V120L152 132Z" fill="#8fc3da" fill-opacity=".16" stroke="#8fc3da" stroke-width="2"/><rect x="146" y="78" width="8" height="14" fill="#c9a24b"/><ellipse cx="150" cy="86" rx="5" ry="3.5" fill="#3a1d10"/><circle cx="150" cy="86" r="14" fill="none" stroke="#e2574c" stroke-width="2" stroke-dasharray="4 3"/><rect x="6" y="62" width="26" height="42" rx="3" fill="#0d1216" stroke="#566"/>'+d+'</svg>';}
+function sceneSnow(){var f='';for(var i=0;i<8;i++){f+='<ellipse cx="'+(54+i*14)+'" cy="'+(138-i*3.4+(i%2?5:-3))+'" rx="3.4" ry="6" transform="rotate(-62 '+(54+i*14)+' '+(138-i*3.4)+')" fill="#9fb2cb"/>';}
+ var s='';[[30,20],[70,40],[120,24],[160,60],[210,70],[100,80],[20,70]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.6" fill="#fff"/>'});
+ return '<svg viewBox="0 0 240 170" role="img" aria-label="Wet footprints in the snow leading to a potted pine"><rect width="240" height="170" fill="#0d1730"/>'+s+'<circle cx="206" cy="26" r="12" fill="#f4efd2"/><rect y="104" width="240" height="66" fill="#dce6f1"/><rect x="0" y="36" width="42" height="72" fill="#f5c76a"/><path d="M0 108H64L44 170H0Z" fill="#f5c76a" fill-opacity=".35"/>'+f+'<path d="M172 128h30l-4 24h-22z" fill="#a45a3a"/><path d="M187 72L168 106h38z" fill="#1d5a38"/><path d="M187 88L163 124h48z" fill="#226a43"/><path d="M187 100L160 132h54z" fill="#1d5a38"/></svg>';}
+function sceneFuse(){var sw='';for(var r=0;r<2;r++)for(var c=0;c<4;c++)sw+='<rect x="'+(58+c*30)+'" y="'+(44+r*44)+'" width="18" height="30" rx="2" fill="#2f383c"/><rect x="'+(60+c*30)+'" y="'+(46+r*44)+'" width="14" height="13" fill="#e8ece3"/>';
+ return '<svg viewBox="0 0 240 170" role="img" aria-label="Fuse panel with the main lever down and a butter knife wedged under it"><rect width="240" height="170" fill="#222a2e"/><rect x="34" y="16" width="172" height="138" rx="6" fill="#59656b" stroke="#8b979d" stroke-width="3"/>'+sw+'<rect x="178" y="36" width="16" height="70" rx="3" fill="#2f383c"/><rect x="180" y="82" width="12" height="22" fill="#c8372d"/><rect x="138" y="116" width="68" height="7" rx="3" fill="#d4dade" transform="rotate(-16 172 120)"/><rect x="118" y="124" width="26" height="8" rx="3" fill="#8a949a" transform="rotate(-16 130 128)"/></svg>';}
+function planOld(){
+ var g=function(id,label,inner){return '<g class="room" data-room="'+id+'" tabindex="0" role="button" aria-label="'+label+'" aria-pressed="'+(S.room===id)+'">'+inner+'</g>'};
+ return '<svg viewBox="0 0 640 430" role="group" aria-label="Floor plan of Alderwood Manor">'+
+ '<rect x="300" y="104" width="40" height="28" fill="var(--room)" stroke="var(--line)" stroke-width="2"/><rect x="300" y="298" width="40" height="14" fill="var(--room)" stroke="var(--line)" stroke-width="2"/>'+
+ g('closet','Fuse closet','<rect class="fl" x="268" y="12" width="104" height="94" rx="4"/><text class="lbl" x="320" y="54" text-anchor="middle">FUSE CLOSET</text><text class="sm" x="320" y="72" text-anchor="middle">2 keys only</text>')+
+ g('hall','Great Hall','<rect class="fl" x="170" y="130" width="300" height="170" rx="4"/><text class="lbl" x="320" y="238" text-anchor="middle">GREAT HALL</text><rect x="296" y="140" width="64" height="26" fill="none" stroke="#d4a948" stroke-width="3"/><text class="sm" x="328" y="157" text-anchor="middle">GLASS CASE</text><path d="M206 160L228 208H184Z" fill="#226a43"/><path d="M206 178L234 220H178Z" fill="#1d5a38"/><text class="sm" x="206" y="236" text-anchor="middle">TREE</text><rect x="388" y="262" width="66" height="28" rx="3" fill="#7a5a3a"/><path d="M406 262l12-14 12 14z" fill="#b5651d"/><rect x="408" y="262" width="20" height="10" fill="#e8d3a8"/><text class="sm" x="421" y="284" text-anchor="middle" fill="#fff">BUFFET</text><ellipse cx="258" cy="270" rx="36" ry="18" fill="#10100f" stroke="#555"/><text class="sm" x="258" y="274" text-anchor="middle" fill="#ccc">PIANO</text>')+
+ g('kitchen','Kitchen','<rect class="fl" x="14" y="130" width="140" height="170" rx="4"/><text class="lbl" x="84" y="238" text-anchor="middle">KITCHEN</text><rect x="30" y="146" width="40" height="26" fill="#3b4a45"/><circle cx="108" cy="162" r="12" fill="#8a949a"/><text class="sm" x="108" y="188" text-anchor="middle">KETTLE</text>')+
+ g('patio','Patio','<rect class="fl" x="486" y="130" width="140" height="170" rx="4"/><text class="lbl" x="556" y="238" text-anchor="middle">PATIO</text><path d="M556 146L542 176H570Z" fill="#226a43"/><path d="M556 160L538 192H574Z" fill="#1d5a38"/><rect x="546" y="192" width="20" height="14" fill="#a45a3a"/><text class="sm" x="556" y="220" text-anchor="middle">POTTED PINE</text>')+
+ g('bath','Guest bathroom','<rect class="fl" x="268" y="312" width="104" height="100" rx="4"/><text class="lbl" x="320" y="360" text-anchor="middle">GUEST BATH</text>')+
+ '<rect x="154" y="188" width="18" height="44" fill="#d4a948"/><rect x="468" y="188" width="18" height="44" fill="#d4a948"/>'+
+ '<circle cx="320" cy="118" r="6" fill="#e2574c"/><text class="sm" x="334" y="122">SENSOR</text></svg>';
+}
+
+/* ---------- scene art ---------- */
+function star5(cx,cy,r){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1))}return p.join(' ')}
+function pine(x,y,h,w,lights){
+ var s='',i;
+ for(i=0;i<4;i++){var t=y-h+i*h*.2,b=y-h+(i+1)*h*.2+h*.16,ww=w*(.4+i*.2);s+='<polygon points="'+x+','+t+' '+(x-ww)+','+b+' '+(x+ww)+','+b+'" fill="'+(i%2?'#14452c':'#1b5c38')+'"/>'}
+ s+='<rect x="'+(x-6)+'" y="'+(y-h*.12)+'" width="12" height="'+(h*.12)+'" fill="#3b2415"/>';
+ if(lights){var cols=['#ff5e57','#ffd24a','#5ac8fa','#ff9ff3'];for(var j=0;j<16;j++){var k=(j+.5)/16,half=w*(.3+k*.75),lx=x+(((j*53)%100)/100*2-1)*half*.8,ly=y-h*.88+k*h*.78;s+='<circle class="tw" style="animation-delay:'+(j*.19).toFixed(2)+'s" cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="3" fill="'+cols[j%4]+'"/>'}}
+ return s;
+}
+function manor(){
+ var st='',w='',i;
+ for(i=0;i<48;i++)st+='<circle class="tw" style="animation-delay:'+((i%9)*.4)+'s" cx="'+((i*263)%1200)+'" cy="'+((i*97)%240)+'" r="'+(i%5?1:1.8)+'" fill="#fff"/>';
+ for(var c=0;c<5;c++)[196,276].forEach(function(y,r){if(c===2&&r===1)return;var x=722+c*62,f=(c===1&&r===1)?' flick':'';w+='<rect x="'+(x-9)+'" y="'+(y-9)+'" width="52" height="64" fill="url(#wg)"/><rect class="win'+f+'" x="'+x+'" y="'+y+'" width="34" height="46" rx="2" fill="#f7c964"/><path d="M'+(x+17)+' '+y+'V'+(y+46)+'M'+x+' '+(y+23)+'H'+(x+34)+'" stroke="#2a1d10" stroke-width="2.4"/>'});
+ [[618,252],[664,252],[1062,254],[1108,254]].forEach(function(p){w+='<rect x="'+(p[0]-8)+'" y="'+(p[1]-8)+'" width="50" height="56" fill="url(#wg)"/><rect x="'+p[0]+'" y="'+p[1]+'" width="34" height="40" rx="2" fill="#f7c964"/><path d="M'+(p[0]+17)+' '+p[1]+'V'+(p[1]+40)+'M'+p[0]+' '+(p[1]+20)+'H'+(p[0]+34)+'" stroke="#2a1d10" stroke-width="2.4"/>'});
+ return '<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a18"/><stop offset=".6" stop-color="#14264a"/><stop offset="1" stop-color="#34497a"/></linearGradient><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1fb"/><stop offset="1" stop-color="#aebfd8"/></linearGradient><radialGradient id="wg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><radialGradient id="mg"><stop offset="0" stop-color="#f6f1d8" stop-opacity=".45"/><stop offset="1" stop-color="#f6f1d8" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect width="1200" height="420" fill="url(#sk)"/>'+st+'<circle cx="1110" cy="64" r="96" fill="url(#mg)"/><circle cx="1110" cy="64" r="28" fill="#f6f1d8"/>'+
+ '<path d="M0 330Q200 276 430 322T820 306T1200 316V420H0Z" fill="#0f1b33"/>'+
+ pine(470,362,210,72,true)+'<polygon class="pulse" points="'+star5(470,134,17)+'" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 4"/>'+pine(556,366,130,48,true)+
+ '<rect x="600" y="224" width="116" height="140" fill="#181d2a"/><rect x="1044" y="226" width="112" height="138" fill="#181d2a"/><rect x="700" y="172" width="360" height="192" fill="#1b2130"/>'+
+ '<polygon points="590,226 658,184 726,226" fill="#0f1420"/><polygon points="1034,228 1100,188 1166,228" fill="#0f1420"/><polygon points="686,174 880,88 1074,174" fill="#0f1420"/>'+
+ '<polyline points="590,226 658,184 726,226" fill="none" stroke="#eaf1fb" stroke-width="5" stroke-linejoin="round"/><polyline points="1034,228 1100,188 1166,228" fill="none" stroke="#eaf1fb" stroke-width="5" stroke-linejoin="round"/><polyline points="686,174 880,88 1074,174" fill="none" stroke="#eaf1fb" stroke-width="5" stroke-linejoin="round"/>'+
+ '<rect x="960" y="104" width="24" height="56" fill="#1b2130"/><rect x="956" y="98" width="32" height="8" fill="#eaf1fb"/><circle class="smoke" cx="972" cy="90" r="9" fill="#9fb0c8"/><circle class="smoke" style="animation-delay:2s" cx="972" cy="90" r="9" fill="#9fb0c8"/><circle class="smoke" style="animation-delay:4s" cx="972" cy="90" r="9" fill="#9fb0c8"/>'+
+ w+'<path d="M860 364V318a20 20 0 0 1 40 0V364Z" fill="#5a2f1a"/><circle cx="880" cy="322" r="11" fill="none" stroke="#1f6b3a" stroke-width="5"/><circle cx="880" cy="311" r="3.5" fill="#d9453b"/>'+
+ pine(1176,372,170,58,true)+
+ '<path d="M0 352Q300 326 600 346T1200 338V420H0Z" fill="url(#sn)"/><path d="M862 360L898 360L944 412L816 412Z" fill="#ffd27a" opacity=".25"/></svg>';
+}
+function heroHtml(mini){
+ return '<header class="hero'+(mini?' mini':'')+'">'+manor()+(mini?'':'<canvas id="snow" aria-hidden="true"></canvas><div class="ttl"><div class="eyebrow">Case file #1221 · Alderwood Manor · Dec 20</div><h1>The Missing Star of Solstice</h1><p class="sub">Ten minutes of darkness. One missing star. Someone at this party is lying.</p></div>')+'</header>';
+}
+function fx(svg,id,extra){return svg.replace(/<\/svg>$/,'<defs><radialGradient id="v'+id+'" cx=".5" cy=".5" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><filter id="g'+id+'"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></defs>'+(extra||'')+'<rect width="240" height="170" fill="url(#v'+id+')"/><rect width="240" height="170" filter="url(#g'+id+')" opacity=".16" style="mix-blend-mode:overlay"/></svg>')}
+function mk(x,y,l){return '<g transform="translate('+x+' '+y+')"><path d="M-10 0L-6 -20H6L10 0Z" fill="#f2c200" stroke="#6b5200" stroke-width="1"/><text x="0" y="-6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#222">'+l+'</text></g>'}
+function plan(){
+ var g=function(id,label,inner){return '<g class="room" data-room="'+id+'" tabindex="0" role="button" aria-label="'+label+'" aria-pressed="'+(S.room===id)+'">'+inner+'</g>'};
+ var lab=function(x,y,t){var w=t.length*8.8+18;return '<rect x="'+(x-w/2)+'" y="'+(y-15)+'" width="'+w+'" height="22" rx="4" fill="rgba(5,12,10,.74)"/><text class="lbl" style="fill:#f3f6f1" x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'};
+ var tl='';[[196,176],[214,194],[196,204],[222,210],[188,190],[208,218]].forEach(function(p,i){tl+='<circle class="tw" style="animation-delay:'+(i*.3)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+['#ff5e57','#ffd24a','#5ac8fa'][i%3]+'"/>'});
+ var fp='';for(var i=0;i<8;i++){var fx0=494+i*8.5,fy0=206-i*.8+(i%2?6:0);fp+='<ellipse cx="'+fx0+'" cy="'+fy0+'" rx="2.6" ry="4.2" transform="rotate(-80 '+fx0+' '+fy0+')" fill="#8fa5c4"/>'}
+ var burners='';[[38,150],[70,150],[38,168],[70,168]].forEach(function(p){burners+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#111" stroke="#e2574c"/>'});
+ var cookies='';for(var k=0;k<6;k++)cookies+='<circle cx="'+(44+k*10)+'" cy="'+(274+(k%2)*6)+'" r="3.6" fill="#6b3f22"/>';
+ return '<svg viewBox="0 0 640 430" role="group" aria-label="Floor plan of Alderwood Manor"><defs>'+
+ '<pattern id="pw" width="34" height="18" patternUnits="userSpaceOnUse"><rect width="34" height="18" fill="#6b4a2e"/><path d="M0 .5H34M0 9.5H34" stroke="#45301c"/><path d="M17 0V9.5M6 9.5V18" stroke="#45301c"/></pattern>'+
+ '<pattern id="pc" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#e9e4d6"/><rect width="12" height="12" fill="#7a2e2a"/><rect x="12" y="12" width="12" height="12" fill="#7a2e2a"/></pattern>'+
+ '<pattern id="pt" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#bcd7de"/><path d="M0 .5H16M.5 0V16" stroke="#8fb3bd"/></pattern>'+
+ '<linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0fa"/><stop offset="1" stop-color="#bccce2"/></linearGradient>'+
+ '<radialGradient id="gc"><stop offset="0" stop-color="#9ee1ff" stop-opacity=".85"/><stop offset="1" stop-color="#9ee1ff" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect x="300" y="104" width="40" height="28" fill="var(--room)" stroke="var(--line)" stroke-width="2"/><rect x="300" y="298" width="40" height="14" fill="var(--room)" stroke="var(--line)" stroke-width="2"/>'+
+ g('closet','Fuse closet','<rect class="fl" style="fill:#4a565b" x="268" y="12" width="104" height="94" rx="4"/><rect x="296" y="22" width="48" height="30" rx="3" fill="#2a3236" stroke="#8b979d"/><path d="M304 28v18M314 28v18M324 28v18M334 28v18" stroke="#e8ece3" stroke-width="5"/>'+lab(320,80,'FUSE CLOSET')+'<text class="sm" x="320" y="100" text-anchor="middle">2 keys only</text>')+
+ g('hall','Great Hall','<rect class="fl" style="fill:url(#pw)" x="170" y="130" width="300" height="170" rx="4"/><rect x="230" y="190" width="170" height="86" rx="6" fill="#7b1f2a" stroke="#d4a948" stroke-width="3"/><rect x="240" y="198" width="150" height="70" rx="3" fill="none" stroke="#d4a948" stroke-width="1" stroke-dasharray="4 4"/>'+
+  '<circle class="pulse" cx="328" cy="153" r="40" fill="url(#gc)"/><rect x="298" y="140" width="60" height="26" rx="2" fill="rgba(158,225,255,.3)" stroke="#d4a948" stroke-width="3"/><text class="sm" x="328" y="184" text-anchor="middle">GLASS CASE</text>'+
+  '<path d="M206 160L228 208H184Z" fill="#226a43"/><path d="M206 178L234 222H178Z" fill="#1d5a38"/>'+tl+'<polygon class="pulse" points="'+star5(206,150,8)+'" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-dasharray="2 2"/><text class="sm" x="206" y="240" text-anchor="middle">TREE</text>'+
+  '<rect x="388" y="262" width="68" height="28" rx="3" fill="#7a5a3a"/><rect x="408" y="248" width="26" height="16" fill="#b5651d"/><polygon points="404,248 421,234 438,248" fill="#f3ead2"/><rect x="417" y="254" width="8" height="10" fill="#5a2f1a"/><circle cx="410" cy="252" r="1.6" fill="#ff5e57"/><circle cx="432" cy="252" r="1.6" fill="#5ac8fa"/><text class="sm" x="422" y="297" text-anchor="middle">BUFFET</text>'+
+  '<ellipse cx="258" cy="276" rx="36" ry="18" fill="#10100f" stroke="#666"/><rect x="236" y="281" width="44" height="5" fill="#f3f1e8"/><text class="sm" x="258" y="274" text-anchor="middle">PIANO</text>'+lab(320,238,'GREAT HALL'))+
+ g('kitchen','Kitchen','<rect class="fl" style="fill:url(#pc)" x="14" y="130" width="140" height="170" rx="4"/><rect x="26" y="138" width="64" height="44" rx="3" fill="#2f383c"/>'+burners+'<circle cx="118" cy="162" r="11" fill="#8a949a" stroke="#555"/><rect x="26" y="262" width="76" height="24" rx="3" fill="#b9bcc0"/>'+cookies+'<text class="sm" x="118" y="188" text-anchor="middle">KETTLE</text>'+lab(84,236,'KITCHEN'))+
+ g('patio','Patio','<rect class="fl" style="fill:url(#ps)" x="486" y="130" width="140" height="170" rx="4"/><path d="M570 142L552 176H588Z" fill="#226a43"/><path d="M570 158L546 194H594Z" fill="#1d5a38"/><rect x="558" y="194" width="24" height="16" fill="#a45a3a"/>'+fp+'<text class="sm" x="570" y="226" text-anchor="middle">POTTED PINE</text>'+lab(556,266,'PATIO'))+
+ g('bath','Guest bathroom','<rect class="fl" style="fill:url(#pt)" x="268" y="312" width="104" height="100" rx="4"/><rect x="282" y="324" width="28" height="16" rx="3" fill="#f3f1e8" stroke="#8aa"/><ellipse cx="346" cy="388" rx="12" ry="15" fill="#f3f1e8" stroke="#8aa"/><rect x="336" y="372" width="20" height="10" fill="#f3f1e8" stroke="#8aa"/>'+lab(320,362,'GUEST BATH'))+
+ '<rect x="154" y="188" width="18" height="44" fill="#d4a948"/><rect x="468" y="188" width="18" height="44" fill="#d4a948"/><rect x="300" y="306" width="40" height="6" fill="#d4a948"/>'+
+ '<g transform="translate(60 62)"><circle r="22" fill="rgba(0,0,0,.4)" stroke="#d4a948"/><path d="M0 -17L5 0L0 17L-5 0Z" fill="#d4a948"/><text class="sm" style="fill:#f3f6f1" y="-27" text-anchor="middle">N</text></g>'+
+ '<circle cx="320" cy="118" r="6" fill="#e2574c"/><circle class="ping" cx="320" cy="118" r="6" fill="none" stroke="#e2574c" stroke-width="2"/><text class="sm" x="334" y="122" style="fill:var(--fg);stroke:none">SENSOR</text></svg>';
+}
+function wheel(){
+ var L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',st=360/26,o='',n='';
+ for(var i=0;i<26;i++){var r=(i*st).toFixed(2);o+='<text x="0" y="-86" transform="rotate('+r+')" text-anchor="middle">'+L[i]+'</text>';n+='<text x="0" y="-52" transform="rotate('+r+')" text-anchor="middle">'+L[i]+'</text>'}
+ return '<svg viewBox="-112 -112 224 224" class="wheelsvg" role="img" aria-label="Cipher wheel. The outer ring shows the scrambled letter and the inner ring shows the real letter."><circle r="106" class="w-out"/><g class="w-o">'+o+'</g><g id="wring" style="transform:rotate('+(S.shift*st)+'deg)"><circle r="72" class="w-in"/><g class="w-i">'+n+'</g></g><circle r="28" class="w-c"/><polygon points="'+star5(0,0,17)+'" fill="var(--accent)"/><path d="M0 -108l6 10h-12z" fill="var(--alert)"/></svg>';
+}
+function strip(){
+ var m=function(t){var p=t.split(':');return (+p[0])*60+(+p[1])-(19*60+45)};
+ var pos=function(t){return Math.max(0,Math.min(100,m(t)/35*100))};
+ var dots=sortedTL().map(function(e){return '<span class="dot'+(e.mine?' mine':'')+'" style="left:'+pos(e.t)+'%" title="'+fmt12(e.t)+' '+esc(e.x)+'"></span>'}).join('');
+ return '<div class="strip" aria-hidden="true"><div class="dark" style="left:'+pos('20:00')+'%;width:'+(pos('20:10')-pos('20:00'))+'%"><span>BLACKOUT</span></div>'+dots+'<span class="tk" style="left:6px;transform:none">7:45</span><span class="tk" style="left:'+pos('20:00')+'%">8:00</span><span class="tk" style="left:'+pos('20:10')+'%">8:10</span><span class="tk" style="left:auto;right:6px;transform:none">8:20</span></div>';
+}
+function flash(){var d=document.createElement('div');d.className='flash';document.body.appendChild(d);setTimeout(function(){d.remove()},1000)}
+function toggleLights(){dark=!dark;var o=document.getElementById('blackout');if(dark&&!o){o=document.createElement('div');o.id='blackout';document.body.appendChild(o)}if(!dark&&o)o.remove()}
+document.addEventListener('pointermove',function(e){if(!dark)return;var o=document.getElementById('blackout');if(o){o.style.setProperty('--mx',e.clientX+'px');o.style.setProperty('--my',e.clientY+'px')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dark){toggleLights();renderChrome()}});
+function confetti(score){
+ if(score<4||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);
+ var w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext('2d'),cols=['#d4a948','#e2574c','#58b985','#5ac8fa','#ffffff'],p=[];
+ for(var i=0;i<150;i++)p.push({x:Math.random()*w,y:-20-Math.random()*h*.5,vx:Math.random()*4-2,vy:Math.random()*3+2,s:Math.random()*8+4,r:Math.random()*6,c:cols[i%5]});
+ var t0=Date.now();(function f(){x.clearRect(0,0,w,h);p.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.r+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});if(Date.now()-t0<3800)requestAnimationFrame(f);else c.remove()})();
+}
+
+/* ---------- helpers ---------- */
+function fmt12(t){var p=t.split(':'),h=+p[0],m=p[1];return (h%12||12)+':'+m+' '+(h>=12?'PM':'AM')}
+function mmss(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function optsNames(sel){return '<option value="">Choose…</option>'+SUSPECTS.map(function(s){return '<option value="'+s.id+'"'+(sel===s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')}
+function slip(it){return '<div class="paper slip'+(it.unv?' unv':'')+'"><div class="tag">'+esc(it.tag)+(it.unv?'<span class="badge">UNVERIFIED</span>':'')+'</div><div class="type">'+esc(it.text)+'</div></div>'}
+function baseUrl(){return location.href.split('#')[0]}
+
+/* ---------- landing ---------- */
+function renderLanding(){
+ stopSnow();
+ app.innerHTML='<div class="dos" style="max-width:980px">'+heroHtml()+
+ '<section class="film-launch" aria-label="Opening film"><div class="film-head"><div><div class="eyebrow">Opening transmission · Case file 1221</div><h2 style="color:#f3e5bd;margin-top:4px">The Missing Star of Solstice</h2></div><span class="chip warn">Play to begin</span></div><video controls playsinline preload="metadata" poster="scene_reference_images/08_title_card.png"><source src="Missing Star of Solstice.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="film-foot">Gather the teams, dim the lights, and play the film before opening the evidence board.</div></section>'+
+ '<p class="lead">At 8:00 PM the power died at the Alderwood Manor holiday gala. Ten minutes later the gold Star of Solstice was gone from its locked case. Nobody left the property. Each of you holds part of the truth. Talk, compare, and catch the liars.</p>'+
+ '<div class="scene-strip" aria-label="Scenes from the Solstice mystery"><figure><img src="scene_reference_images/02_scene_party.png" alt="The holiday gathering"><figcaption>The Gathering</figcaption></figure><figure><img src="scene_reference_images/04_scene_blackout.png" alt="The manor during the blackout"><figcaption>The Blackout</figcaption></figure><figure><img src="scene_reference_images/06_scene_investigation.png" alt="Detectives examining evidence"><figcaption>The Investigation</figcaption></figure><figure><img src="scene_reference_images/07_scene_star_reveal.png" alt="The Star of Solstice revealed"><figcaption>The Reveal</figcaption></figure></div>'+
+ '<div class="big"><div class="panel"><h3>Put this on the TV</h3><p class="muted">One person opens the shared evidence board on the big screen.</p><a class="btn primary" style="display:inline-block;text-decoration:none" href="#board">Open the TV board</a></div>'+
+ '<div class="panel"><h3>I am a detective</h3><p class="muted">Choose your detective team. Each team has a private dossier containing two evidence portfolios.</p><div class="seatgrid">'+[1,2,3].map(function(n){return '<a class="btn" style="display:grid;place-items:center;text-decoration:none" href="#t'+n+'" aria-label="Team '+n+'">Team '+n+'</a>'}).join('')+'</div></div></div></div>';startSnow();
+}
+
+/* ---------- dossier ---------- */
+function renderDossier(n){
+ stopSnow();
+ var d=TEAM_DOSSIERS[n],key='c1221-team'+n,open=store.get(key,false);
+ var r2=open?'<div class="eyebrow" style="margin-top:28px">Round 2 · forensics update</div><div class="slips">'+teamClues(n,'r2').map(function(x){return '<div class="tag">'+esc(x.source)+'</div>'+slip(x)}).join('')+'</div>':
+  '<div class="locked"><div><div class="eyebrow">Round 2 · locked</div><p class="muted" style="margin:6px 0 0">At about Minute 20 the TV will show a forensics code. Type it here for your next clues.</p></div><div><label for="r2c">Forensics code</label><input type="text" id="r2c" autocomplete="off" autocapitalize="characters" placeholder="Code from the TV"></div><div class="row"><button class="btn primary" data-act="unlock" data-n="'+n+'">Unlock</button><span id="r2m" class="muted" role="status"></span></div></div>';
+ var clues=teamClues(n,'r1').map(function(x){return '<div class="tag">'+esc(x.source)+'</div>'+slip(x)}).join('');
+ app.innerHTML='<div class="dos">'+heroHtml(1)+'<div class="row" style="justify-content:space-between;margin-top:12px"><a class="muted" href="#">All teams</a><button class="btn" data-act="cover">Hide my screen</button></div>'+
+ '<div class="seat"><div class="seatn">'+n+'</div><div><div class="eyebrow">Detective team dossier · confidential</div><h1 style="font-size:2.2rem">'+esc(d.title)+'</h1></div><div class="stamp" style="margin-left:auto;font-size:1.1rem">Eyes only</div></div>'+
+ '<p class="muted">Your team has two evidence portfolios. Share findings with the other teams, but keep this screen private. Some clues are marked unverified, so someone may be wrong or lying.</p>'+
+ '<div class="slips">'+clues+'</div>'+r2+'</div>';
+}
+
+/* ---------- board shell ---------- */
+var TABS=[['brief','Briefing'],['map','Map'],['suspects','Suspects'],['evidence','Evidence'],['vault','Vault & cipher'],['timeline','Timeline'],['accuse','Accuse']];
+function renderBoard(){
+ app.innerHTML=heroHtml()+'<div class="bar" id="chips"></div><nav class="tabs" id="tabs" role="tablist" aria-label="Board sections"></nav><main id="tab"></main><div id="hints"></div>';
+ renderChrome();renderTab();renderHints();startSnow();startTick();
+}
+function renderChrome(){
+ var c=$('#chips');if(!c)return;
+ c.innerHTML='<div class="clock'+(T.left<300?' low':'')+'" id="clock" role="timer" aria-label="Time left">'+mmss(T.left)+'</div><button class="btn" data-act="tgo">'+(T.running?'Pause':'Start clock')+'</button><button class="btn" data-act="treset" aria-label="Reset clock">Reset</button>'+
+ (S.r2?'<span class="chip ok">Forensics released</span>':'<button class="btn primary" data-act="release">Release forensics</button>')+(S.searched.indexOf('ginger')>-1?'<span class="chip ok">Star recovered</span>':'')+'<button class="btn" data-act="lights" style="margin-left:auto">'+(dark?'Lights on':'Lights out')+'</button>';
+ $('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" aria-selected="'+(S.tab===t[0])+'" data-act="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+}
+function renderHints(){
+ var el=$('#hints');if(!el)return;
+ var shown=HINTS.slice(0,S.hints).map(function(h,i){return '<div class="paper" style="margin-top:18px"><div class="tag">Hint '+(i+1)+'</div><div class="type">'+esc(h)+'</div></div>'}).join('');
+ el.innerHTML='<div class="row" style="margin-top:28px"><button class="btn" data-act="hint"'+(S.hints>=3?' disabled':'')+'>Buy a hint ('+S.hints+'/3 used)</button><span class="muted">Each hint costs one point on the final score.</span></div>'+shown;
+}
+function renderTab(){
+ var m=$('#tab');if(!m)return;
+ var f={brief:tBrief,map:tMap,suspects:tSuspects,evidence:tEvidence,vault:tVault,timeline:tTimeline,accuse:tAccuse}[S.tab];
+ m.innerHTML=f();
+ if(S.tab==='vault')updateCipher();
+}
+
+/* ---------- tabs ---------- */
+function tBrief(){
+ var links=[1,2,3].map(function(n){var u=baseUrl()+'#t'+n,label=TEAM_DOSSIERS[n].title;return '<div class="linkrow"><b>'+n+'</b><div><div>'+esc(label)+'</div><code>'+esc(u)+'</code></div><button class="btn" data-act="copy" data-n="'+n+'">Copy</button></div>'}).join('');
+ return '<div class="grid2"><div class="paper" style="padding:24px"><div class="eyebrow" style="color:var(--paper-muted)">The incident</div><h2 style="margin:6px 0 14px">Ten minutes of darkness</h2><p class="type">At <b>8:00 PM</b> the power cut out for exactly ten minutes. When the lights returned at <b>8:10 PM</b>, the gold <i>Star of Solstice</i>, loaned by the museum, was gone from its locked glass case in the Great Hall. The case was not broken. Nobody left the property.</p><p class="type"><b>Three of you will argue about who is lying. Two people did this. Not every clue is true.</b></p><div class="stamp">Solve all six</div><ol class="type" style="margin:14px 0 0;padding-left:1.2em"><li>Who took the Star?</li><li>Who planned it, and how was the power cut?</li><li>Where is the Star right now?</li><li>Why was it done?</li><li>Which two innocent suspects lied?</li></ol></div>'+
+ '<div class="panel"><h2>Set up the phones</h2><p class="muted">Send one link to each of the three teams. Each team opens its private dossier on a phone.</p>'+links+'</div></div>'+
+ '<div class="panel" style="margin-top:22px"><h2>How a round runs</h2><p>Each team reads its clues aloud and never shows its screen. Use the board to search rooms, open the vault, decode the napkin and fill the timeline. About twenty minutes in, press <b>Release forensics</b> and tell everyone to type the code on their phones. When the clock ends, or you are sure, make the accusation.</p></div>';
+}
+function tMap(){
+ var r=ROOMS[S.room];
+ var left=3-S.searched.length;
+ var tgt=TARGETS.map(function(t){var done=S.searched.indexOf(t.id)>-1;return '<button class="btn" data-act="search" data-id="'+t.id+'"'+(done||left<=0?' disabled':'')+'>'+esc(t.n)+(done?' ✓':'')+'</button>'}).join('');
+ var log=S.searched.map(function(id){var t=TARGETS.filter(function(x){return x.id===id})[0];return '<div class="paper"><div class="tag">Searched: '+esc(t.n)+'</div>'+esc(t.r)+'</div>'}).join('');
+ return '<div class="grid2"><div class="panel map"><h2 style="margin-bottom:10px">Alderwood Manor</h2>'+plan()+'<p class="muted" style="margin-top:8px">Tap a room to read about it.</p></div>'+
+ '<div><div class="paper" style="padding:20px"><div class="tag">Room notes</div><h3 style="color:var(--paper-ink);margin-bottom:8px">'+esc(r.n)+'</h3><p class="type" style="margin:0">'+esc(r.t)+'</p></div>'+
+ '<div class="panel" style="margin-top:24px"><h3>Search warrants</h3><p class="muted">You get <b>'+left+'</b> of 3 searches left. Choose carefully. A search tells you only what is there.</p><div class="targets">'+tgt+'</div><div class="log">'+log+'</div></div></div></div>';
+}
+function tSuspects(){
+ return '<div class="suspects">'+SUSPECTS.map(function(s){var m=S.marks[s.id]||'';var lab={'':'Unmarked',sus:'Suspect',clear:'Cleared'}[m];
+  return '<div class="paper suspect"><div class="av">'+avatar(s.id)+'<span class="plate">'+esc(s.name.split(' ')[1].toUpperCase())+' · 1221-'+(SUSPECTS.indexOf(s)+1)+'</span>'+(m?'<span class="ovl '+m+'">'+(m==='sus'?'Suspect':'Cleared')+'</span>':'')+'</div><div><h3>'+esc(s.name)+'</h3><div class="role">'+esc(s.role)+'</div></div><div class="alibi">'+esc(s.alibi)+'</div><div class="look">'+esc(s.look)+'</div><button class="mark" data-act="mark" data-id="'+s.id+'" data-s="'+m+'" aria-label="Mark '+esc(s.name)+', now '+lab+'">'+lab+'</button></div>'}).join('')+'</div>'+
+ '<p class="muted" style="margin-top:16px">Tap the button on a card to cycle Unmarked, Suspect, Cleared. Alibis are what each person claims. They are not facts.</p>';
+}
+function tEvidence(){
+ var c=S.r2?'<figure class="polaroid" style="--r:2deg">'+fx(sceneFuse(),'c',mk(104,162,'D'))+'<figcaption>Evidence D. The main lever was shoved down by hand and held with a butter knife from the Kitchen set. It did not blow.</figcaption></figure>':'<figure class="polaroid" style="--r:2deg"><div style="aspect-ratio:240/170;display:grid;place-items:center;background:#222a2e"><span class="stamp">Pending</span></div><figcaption>Evidence D. Fuse box forensics arrive at Minute 20.</figcaption></figure>';
+ return '<div class="polaroids"><figure class="polaroid" style="--r:-2deg">'+fx(sceneCase(),'a',mk(94,136,'A')+mk(150,112,'B'))+'<figcaption>Evidence A. The case is not broken. It was opened with the 4-digit keypad. Evidence B. A dark chocolate smudge sits on the latch.</figcaption></figure>'+
+ '<figure class="polaroid" style="--r:1.5deg">'+fx(sceneSnow(),'b',mk(126,152,'C'))+'<figcaption>Evidence C. Fresh wet footprints run from the sliding door to the potted pine and stop at the pot.</figcaption></figure>'+c+'</div>'+
+ '<div class="scene-strip" style="margin-top:28px"><figure><img src="scene_reference_images/03_scene_treasure.png" alt="The hidden treasure scene"><figcaption>Hidden Treasure</figcaption></figure><figure><img src="scene_reference_images/05_scene_suspects.png" alt="The gathered suspects"><figcaption>Persons of Interest</figcaption></figure></div>'+
+ (S.r2?'<div class="panel" style="margin-top:26px"><h3>Forensics update</h3><p style="margin:0">The fuse lever was thrown by hand. The gate camera confirms nobody left between 7:30 and 8:15. Type <b>'+R2CODE+'</b> on every phone to unlock Round 2 clues.</p></div>':'');
+}
+function tVault(){
+ var log=S.vault?'<div class="paper receipt" style="margin-top:6px;width:100%"><div class="tag">Keypad audit log</div><div class="type"><p>7:30 PM · Locked by V. Hale<br>8:03 PM · <b>FAILED</b> attempt: 1987<br>8:05 PM · <b>UNLOCKED</b> with 3147</p><p style="margin:0">Swab of the keypad: dark chocolate on the 3 and 7 keys, and fibers of <b>white cotton</b>.</p></div></div>':'';
+ var disp=vaultMsg?vaultMsg:(buf||'····');
+ return '<div class="grid2"><div class="panel"><h2>The keypad vault</h2><p class="muted">Enter the 4-digit code from the display case to read its audit log. Your dossiers hold the pieces. Failed tries so far: <b id="att">'+S.attempts+'</b>.</p><div class="vault"><div class="screen'+(vaultMsg?' bad':'')+(S.vault?' ok':'')+'" id="screen" role="status" aria-live="polite">'+esc(S.vault?'OPEN':disp)+'</div>'+(S.vault?'':'<div class="keys">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button class="key" data-act="digit" data-n="'+n+'">'+n+'</button>'}).join('')+'<button class="key" data-act="kclr" aria-label="Clear">C</button><button class="key" data-act="digit" data-n="0">0</button><button class="key" data-act="kback" aria-label="Backspace">⌫</button></div>')+log+'</div></div>'+
+ '<div class="panel"><h2>Cipher decoder</h2><p class="muted">Type scrambled letters from a dossier. Slide to shift each letter backward until it reads as English.</p><label for="ct">Scrambled text</label><textarea id="ct" placeholder="Paste or type the napkin text">'+esc(S.cipher)+'</textarea>'+wheel()+'<p class="muted" style="text-align:center;font-size:13px;margin:0 0 6px">Outer ring: scrambled letter. Inner ring: real letter.</p><label for="sh" style="margin-top:12px">Shift back by <b id="shv">'+S.shift+'</b></label><input type="range" id="sh" min="0" max="25" value="'+S.shift+'"><div class="paper" style="margin-top:20px"><div class="tag">Decoded</div><div class="out" id="co"></div></div></div></div>';
+}
+function decode(t,k){return t.toUpperCase().replace(/[A-Z]/g,function(c){return String.fromCharCode((c.charCodeAt(0)-65-k+26)%26+65)})}
+function updateCipher(){var o=$('#co');if(!o)return;var d=decode(S.cipher,S.shift);o.textContent=d||'…';o.className='out'+(/GINGERBREAD/.test(d)?' hit':'');var v=$('#shv');if(v)v.textContent=S.shift;var wr=$('#wring');if(wr)wr.style.transform='rotate('+(S.shift*360/26)+'deg)'}
+function sortedTL(){var all=FIXED_TL.map(function(a){return {t:a[0],x:a[1]}}).concat(S.notes.map(function(n,i){return {t:n.t,x:n.x,i:i,mine:1}}));all.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});return all}
+function tTimeline(){
+ return '<div class="panel"><h2 style="margin-bottom:6px">Master timeline</h2><p class="muted">Add what your family learns, in order. The pattern shows who could not have done what.</p>'+strip()+'<ul class="tl">'+sortedTL().map(function(e){return '<li class="'+(e.mine?'mine':'')+'"><span class="t">'+fmt12(e.t)+'</span><span class="x">'+esc(e.x)+'</span>'+(e.mine?'<button class="btn" data-act="deltl" data-i="'+e.i+'" aria-label="Delete entry">✕</button>':'<span></span>')+'</li>'}).join('')+'</ul>'+
+ '<div class="addtl"><div><label for="tlt">Time</label><input type="time" id="tlt" value="20:03"></div><div><label for="tlx">What happened</label><input type="text" id="tlx" placeholder="Someone tried the keypad and failed"></div><button class="btn primary" data-act="addtl">Add</button></div></div>';
+}
+function tAccuse(){
+ if(S.result)return tResult();
+ var form=QS.map(function(q){
+  var o=q.names?optsNames(S.acc[q.k]):'<option value="">Choose…</option>'+q.o.map(function(p){return '<option value="'+p[0]+'"'+(S.acc[q.k]===p[0]?' selected':'')+'>'+esc(p[1])+'</option>'}).join('');
+  return '<div><label for="'+q.k+'">'+esc(q.t)+'</label><select id="'+q.k+'" data-q="'+q.k+'">'+o+'</select></div>'}).join('');
+ var liars=S.acc.q6||[];
+ var q6='<div><label id="q6l">Which two innocent suspects lied about where they were?</label><div class="checks" role="group" aria-labelledby="q6l">'+SUSPECTS.map(function(s){return '<label><input type="checkbox" data-q6="'+s.id+'"'+(liars.indexOf(s.id)>-1?' checked':'')+'>'+esc(s.name)+'</label>'}).join('')+'</div></div>';
+ var ready=QS.every(function(q){return S.acc[q.k]})&&liars.length===2;
+ var act=S.confirm==='accuse'?'<div class="paper"><p class="type"><b>This is your final answer.</b> The case closes and the solution is revealed.</p><div class="row"><button class="btn primary" data-act="final">Yes, close the case</button><button class="btn" data-act="back">Keep investigating</button></div></div>':
+  S.confirm==='giveup'?'<div class="paper"><p class="type"><b>Give up and read the solution?</b> You will not be scored.</p><div class="row"><button class="btn danger" data-act="reveal">Show the solution</button><button class="btn" data-act="back">Keep investigating</button></div></div>':
+  '<div class="row"><button class="btn primary" data-act="ask"'+(ready?'':' disabled')+'>Lock in accusation</button><button class="btn" data-act="askgive">Give up</button>'+(ready?'':'<span class="muted">Answer all six to unlock.</span>')+'</div>';
+ return '<div class="panel"><h2>Make your accusation</h2><p class="muted">Agree as a family first. You get one answer.</p><div class="form">'+form+q6+act+'</div></div>';
+}
+function grade(){
+ var a=S.acc,r=QS.map(function(q){return a[q.k]===q.a});
+ var l=(a.q6||[]).slice().sort().join(',')==='julian,victor';r.push(l);
+ return r;
+}
+function tResult(){
+ var s=S.result,labels=['Thief','Mastermind','Method','Hiding place','Motive','Innocent liars'];
+ var head='';
+ if(s.scored){var pts=s.r.filter(Boolean).length,fin=Math.max(0,pts-s.hints);var rank=fin>=6?'Chief Inspector':fin>=4?'Senior Detective':fin>=2?'Junior Detective':'Case gone cold';
+  head='<div class="paper" style="padding:22px;text-align:center"><div class="eyebrow" style="color:var(--paper-muted)">Final score</div><div style="font:700 4rem var(--f-head);line-height:1">'+fin+' / 6</div><div class="stamp">'+rank+'</div><p class="type" style="margin:12px 0 0">'+pts+' correct, '+s.hints+' hint'+(s.hints===1?'':'s')+' used.</p></div><ul class="res">'+s.r.map(function(g,i){return '<li class="'+(g?'good':'bad')+'"><b>'+(g?'✓':'✗')+'</b><span>'+labels[i]+(g?' correct.':' not quite.')+'</span></li>'}).join('')+'</ul>'}
+ return '<div class="panel"><h2 style="margin-bottom:14px">Case closed</h2>'+head+'<div class="story">'+
+ '<div class="paper"><div class="tag">The mastermind</div><div class="type"><p><b>Arthur Vance</b> owed the museum $50,000 in insurance fees. The policy pays only if the Star is stolen, so he staged a theft at his own party.</p></div></div>'+
+ '<div class="paper"><div class="tag">The thief</div><div class="type"><p><b>Chloe Bennett</b> took the Star for a promised $10,000.</p></div></div>'+
+ '<div class="paper"><div class="tag">How it happened</div><div class="type"><p>7:45 Arthur borrows a butter knife. 7:58 Arthur and Chloe both eat a chocolate cookie, and Chloe wipes her fingers on her white glove.</p><p>7:59 Arthur slips into the Fuse Closet. 8:00 he shoves the lever down and wedges the knife under it. 8:03 Chloe guesses the wrong code, 1987, the renovation year. 8:04 Arthur texts her “XXXI XLVII”, which is 3147. 8:05 she opens the case. White glove fibers and chocolate stay on the keys and the latch.</p><p>8:06 she slides the Star under the gingerbread house roof on the buffet. 8:07 she runs to the pine in size 9 heels and stuffs in a gold-foil chocolate star as a decoy. 8:09 Arthur leaves the closet and restores the power. The napkin in her coat, shifted by five, says where the Star was hidden.</p></div></div>'+
+ '<div class="paper"><div class="tag">Innocent, but lying</div><div class="type"><p><b>Julian</b> was stuck in the guest bathroom and claimed the closet to look heroic. <b>Victor</b> left his post to help him and was ashamed. <b>Maya</b> told the truth. The chocolate pointed at her only because everyone ate her cookies.</p></div></div></div>'+
+ '<div class="row" style="margin-top:18px">'+(S.confirm==='reset'?'<button class="btn danger" data-act="doreset">Yes, wipe this board</button><button class="btn" data-act="back">Cancel</button>':'<button class="btn" data-act="askreset">Start a new game on this board</button>')+'</div></div>';
+}
+
+/* ---------- snow & timer ---------- */
+function stopSnow(){cancelAnimationFrame(snowRAF);snowRAF=0}
+function stopTick(){clearInterval(tickId);tickId=0}
+function startSnow(){
+ stopSnow();var c=$('#snow');if(!c)return;var x=c.getContext('2d');var dpr=Math.min(2,window.devicePixelRatio||1);
+ var w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.scale(dpr,dpr);
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fl=[];for(var i=0;i<46;i++)fl.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.6,v:Math.random()*.5+.2,d:Math.random()*6});
+ function draw(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';fl.forEach(function(f){x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill();if(!reduce){f.y+=f.v;f.d+=.02;f.x+=Math.sin(f.d)*.3;if(f.y>h){f.y=-4;f.x=Math.random()*w}}});if(!reduce)snowRAF=requestAnimationFrame(draw)}
+ draw();
+}
+function startTick(){
+ stopTick();
+ tickId=setInterval(function(){
+  if(!document.getElementById('clock')){stopTick();return}
+  if(T.running){var n=Date.now();T.left-=(n-T.last)/1000;T.last=n;if(T.left<=0){T.left=0;T.running=false;renderChrome()}}
+  var c=$('#clock');if(c){c.textContent=mmss(T.left);c.className='clock'+(T.left<300?' low':'')}
+ },500);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-act],[data-room]');if(!el)return;
+ if(el.dataset.room){S.room=el.dataset.room;save();renderTab();return}
+ var a=el.dataset.act,d=el.dataset;
+ switch(a){
+  case 'lights':toggleLights();renderChrome();break;
+  case 'tab':S.tab=d.t;S.confirm='';save();renderChrome();renderTab();break;
+  case 'tgo':T.running=!T.running;T.last=Date.now();renderChrome();break;
+  case 'treset':T.left=45*60;T.running=false;renderChrome();break;
+  case 'release':S.r2=true;S.tab='evidence';save();flash();renderChrome();renderTab();break;
+  case 'hint':if(S.hints<3){S.hints++;save();renderHints()}break;
+  case 'copy':var u=baseUrl()+'#t'+d.n;try{navigator.clipboard.writeText(u).then(function(){el.textContent='Copied'},function(){el.textContent='Select it'})}catch(er){el.textContent='Select it'}break;
+  case 'search':if(S.searched.length<3&&S.searched.indexOf(d.id)<0){S.searched.push(d.id);save();renderChrome();renderTab()}break;
+  case 'mark':var o=['','sus','clear'];S.marks[d.id]=o[(o.indexOf(S.marks[d.id]||'')+1)%3];save();renderTab();break;
+  case 'digit':if(S.vault||buf.length>=4)break;vaultMsg='';buf+=d.n;if(buf.length===4){if(buf==='3147'){S.vault=true;save()}else{S.attempts++;save();vaultMsg='DENIED'}buf=''}renderTab();break;
+  case 'kclr':buf='';vaultMsg='';renderTab();break;
+  case 'kback':buf=buf.slice(0,-1);vaultMsg='';renderTab();break;
+  case 'addtl':var t=$('#tlt').value,x=$('#tlx').value.trim();if(t&&x){S.notes.push({t:t,x:x});save();renderTab()}break;
+  case 'deltl':S.notes.splice(+d.i,1);save();renderTab();break;
+  case 'ask':S.confirm='accuse';renderTab();break;
+  case 'askgive':S.confirm='giveup';renderTab();break;
+  case 'back':S.confirm='';renderTab();break;
+  case 'final':S.result={scored:1,r:grade(),hints:S.hints};S.confirm='';save();renderTab();confetti(S.result.r.filter(Boolean).length-S.hints);break;
+  case 'reveal':S.result={scored:0};S.confirm='';save();renderTab();break;
+  case 'askreset':S.confirm='reset';renderTab();break;
+  case 'doreset':store.set('c1221-board',{});[1,2,3,4,5,6].forEach(function(n){store.set('c1221-team'+n,false)});location.reload();break;
+  case 'unlock':var v=($('#r2c').value||'').trim().toUpperCase();if(v===R2CODE){store.set('c1221-team'+d.n,true);renderDossier(+d.n)}else{$('#r2m').textContent='That is not the code. Check the TV.'}break;
+  case 'cover':var cv=document.createElement('div');cv.className='cover';cv.innerHTML='<h2>Screen hidden</h2><p class="muted">Safe to put the phone down.</p><button class="btn primary" data-act="uncover">Show my clues</button>';document.body.appendChild(cv);break;
+  case 'uncover':var c2=$('.cover');if(c2)c2.remove();break;
+ }
+});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.room){e.preventDefault();e.target.click()}});
+document.addEventListener('input',function(e){
+ if(e.target.id==='ct'){S.cipher=e.target.value;save();updateCipher()}
+ if(e.target.id==='sh'){S.shift=+e.target.value;save();updateCipher()}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.q){S.acc[t.dataset.q]=t.value;save();var b=$('[data-act="ask"]');if(b){var l=S.acc.q6||[];b.disabled=!(QS.every(function(q){return S.acc[q.k]})&&l.length===2)}}
+ if(t.dataset&&t.dataset.q6){var l2=S.acc.q6||[];var i=l2.indexOf(t.dataset.q6);if(t.checked&&i<0){if(l2.length>=2){t.checked=false;return}l2.push(t.dataset.q6)}if(!t.checked&&i>-1)l2.splice(i,1);S.acc.q6=l2;save();renderTab()}
+});
+
+/* ---------- router ---------- */
+function route(){
+ var h=location.hash.slice(1),m=/^t([1-3])$/.exec(h);
+ var cv=$('.cover');if(cv)cv.remove();if(dark)toggleLights();
+ stopTick();
+ if(h==='board')renderBoard();else if(m)renderDossier(+m[1]);else renderLanding();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+})();
+</script>
+
+</body></html>
